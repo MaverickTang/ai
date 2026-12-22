@@ -232,7 +232,7 @@ export default function ConvergenceParadigm({ onLocateModule }) {
         {CONVERGENCE_PILLARS.map((pillar) => {
           const MiniVisual = PILLAR_MINI[pillar.id];
           return (
-            <article key={pillar.id} className={`conv-band tone-${pillar.tone}`}>
+            <article key={pillar.id} id={`pillar-${pillar.id}`} className={`conv-band tone-${pillar.tone}`}>
               <div className="conv-band-left">
                 <div className="conv-card-head">
                   <span className="conv-num">{pillar.num}</span>

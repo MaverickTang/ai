@@ -12,10 +12,24 @@ import ModuleDrawer from './components/ModuleDrawer.jsx';
 import Milestones from './components/Milestones.jsx';
 import ConvergenceParadigm from './components/ConvergenceParadigm.jsx';
 
+const NAV_SECTIONS = [
+  { id: 'knowledge-graph', num: '01', label: '知识星图', mobileLabel: '星图' },
+  { id: 'milestones', num: '02', label: '推进里程碑', mobileLabel: '里程碑' },
+  { id: 'convergence', num: '03', label: '大收敛范式', mobileLabel: '大收敛' },
+];
+
+const CONVERGENCE_SUBS = [
+  { id: 'pillar-token', label: '万物皆 Token' },
+  { id: 'pillar-backbone', label: 'Transformer 骨干' },
+  { id: 'pillar-training', label: '预训练 + 后训练' },
+];
+
 export default function App() {
-  // null means drawer is closed by default so the landing view stays pristine
+  // null means drawer is closed by default so the landing view stays clean
   const [selectedModuleId, setSelectedModuleId] = useState(null);
   const [activePathId, setActivePathId] = useState('all');
+  const [activeSection, setActiveSection] = useState('knowledge-graph');
+  const [activeSubId, setActiveSubId] = useState(null);
   const [prefs, setPrefs] = useState(() => readPortalPrefs());
   const [completedMap, setCompletedMap] = useState(() => readCompletedMap());
 
@@ -31,16 +45,60 @@ export default function App() {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = NAV_SECTIONS.map((s) => s.id);
+    const subIds = CONVERGENCE_SUBS.map((s) => s.id);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          if (subIds.includes(id)) {
+            setActiveSubId(id);
+            setActiveSection('convergence');
+          } else if (sectionIds.includes(id)) {
+            setActiveSection(id);
+            if (id !== 'convergence') setActiveSubId(null);
+          }
+        });
+      },
+      { rootMargin: '-22% 0px -60% 0px', threshold: 0.05 }
+    );
+
+    [...sectionIds, ...subIds].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const progressSummary = useMemo(
     () => computeProgressSummary(completedMap),
     [completedMap]
   );
 
+  const jumpToId = (id, parentSection) => {
+    if (parentSection) {
+      setActiveSection(parentSection);
+      setActiveSubId(id);
+    } else {
+      setActiveSection(id);
+      if (id !== 'convergence') setActiveSubId(null);
+    }
+    if (id === 'knowledge-graph') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const openModuleFromBelow = (moduleId) => {
     setActivePathId('all');
     setSelectedModuleId(moduleId);
-    const el = document.getElementById('knowledge-graph');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    jumpToId('knowledge-graph');
   };
 
   const handleToggleChapter = (moduleId, chapterId) => {
@@ -72,52 +130,114 @@ export default function App() {
         </div>
       </header>
 
-      {/* Zero-Hero Layout: Star Map → Milestones → Deep Convergence Guide */}
-      <main className="page-shell">
-        {/* 01 / Interactive Knowledge Star Map (fits cleanly inside desktop first fold) */}
-        <section id="knowledge-graph" className="atlas-section first-fold" aria-label="AI 学科 4 层交互知识星图">
-          <KnowledgeGraph
-            selectedId={selectedModuleId}
-            onSelect={setSelectedModuleId}
-            activePathId={activePathId}
-            onPathChange={(pid) => setActivePathId(pid)}
-            flowPlaying={prefs.flowPlaying}
-            onToggleFlow={() =>
-              setPrefs((prev) => ({ ...prev, flowPlaying: !prev.flowPlaying }))
-            }
-            flowSpeed={prefs.flowSpeed}
-            onToggleSpeed={() =>
-              setPrefs((prev) => ({ ...prev, flowSpeed: prev.flowSpeed === 1 ? 0.5 : 1 }))
-            }
-            progressSummary={progressSummary}
-          />
-        </section>
+      {/* Mobile Sticky 3-Pill Nav (shown when sidebar collapses) */}
+      <nav className="mobile-nav" aria-label="页面快速定位">
+        {NAV_SECTIONS.map((sec) => (
+          <button
+            key={sec.id}
+            type="button"
+            className={`mobile-pill ${activeSection === sec.id ? 'active' : ''}`}
+            onClick={() => jumpToId(sec.id)}
+          >
+            <span className="mono">{sec.num}</span>
+            <span>{sec.mobileLabel}</span>
+          </button>
+        ))}
+      </nav>
 
-        {/* 02 / Milestones */}
-        <section id="milestones" className="atlas-section">
-          <div className="section-head">
-            <div>
-              <div className="section-code">02 / MILESTONES</div>
-              <h2 className="section-title">推进里程碑</h2>
-            </div>
-          </div>
-          <Milestones />
-        </section>
+      {/* Two-Column Shell: Minimal Sidebar + Compact Header + 3 Sections */}
+      <div className="atlas-layout">
+        <aside className="sidebar" aria-label="页面快速定位">
+          <div className="sidebar-title">快速定位</div>
+          <nav className="sidebar-nav">
+            {NAV_SECTIONS.map((sec) => {
+              const isParentActive = activeSection === sec.id;
+              return (
+                <div key={sec.id} className="sidebar-group">
+                  <button
+                    type="button"
+                    className={`sidebar-item ${isParentActive ? 'active' : ''}`}
+                    onClick={() => jumpToId(sec.id)}
+                  >
+                    <span className="sidebar-num">{sec.num}</span>
+                    <span>{sec.label}</span>
+                  </button>
 
-        {/* 03 / Deep Convergence Guide */}
-        <section id="convergence" className="atlas-section">
-          <div className="section-head">
-            <div>
-              <div className="section-code">03 / THE BIG CONVERGENCE</div>
-              <h2 className="section-title">现代 AI 正在向“万物皆 Token + Transformer 骨干 + 预训练 / 后训练”收敛</h2>
+                  {sec.id === 'convergence' && (
+                    <div className="sidebar-sublist">
+                      {CONVERGENCE_SUBS.map((sub) => (
+                        <button
+                          key={sub.id}
+                          type="button"
+                          className={`sidebar-subitem ${activeSubId === sub.id ? 'active' : ''}`}
+                          onClick={() => jumpToId(sub.id, 'convergence')}
+                        >
+                          {sub.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+        </aside>
+
+        <main className="content-col">
+          {/* Compact 2-Line Header */}
+          <div className="hero-compact">
+            <div className="eyebrow">
+              <span className="eyebrow-dot" />
+              <span>MAVERICREATE · AI INTERACTIVE ATLAS</span>
             </div>
+            <h1 className="hero-compact-title">把整个人工智能学科，收拢进一张能点开看懂的星图</h1>
           </div>
-          <p className="section-lead">
-            把这三个底层模块真正拆开看懂，再去读多模态、长上下文、推理加速或具身智能，你会发现它们全都在同一套骨架上换零件。
-          </p>
-          <ConvergenceParadigm onLocateModule={openModuleFromBelow} />
-        </section>
-      </main>
+
+          {/* 01 / Interactive Knowledge Star Map */}
+          <section id="knowledge-graph" className="atlas-section" aria-label="AI 学科 4 层交互知识星图">
+            <KnowledgeGraph
+              selectedId={selectedModuleId}
+              onSelect={setSelectedModuleId}
+              activePathId={activePathId}
+              onPathChange={(pid) => setActivePathId(pid)}
+              flowPlaying={prefs.flowPlaying}
+              onToggleFlow={() =>
+                setPrefs((prev) => ({ ...prev, flowPlaying: !prev.flowPlaying }))
+              }
+              flowSpeed={prefs.flowSpeed}
+              onToggleSpeed={() =>
+                setPrefs((prev) => ({ ...prev, flowSpeed: prev.flowSpeed === 1 ? 0.5 : 1 }))
+              }
+              progressSummary={progressSummary}
+            />
+          </section>
+
+          {/* 02 / Milestones */}
+          <section id="milestones" className="atlas-section">
+            <div className="section-head">
+              <div>
+                <div className="section-code">02 / MILESTONES</div>
+                <h2 className="section-title">推进里程碑</h2>
+              </div>
+            </div>
+            <Milestones />
+          </section>
+
+          {/* 03 / Deep Convergence Guide */}
+          <section id="convergence" className="atlas-section">
+            <div className="section-head">
+              <div>
+                <div className="section-code">03 / THE BIG CONVERGENCE</div>
+                <h2 className="section-title">现代 AI 正在向“万物皆 Token + Transformer 骨干 + 预训练 / 后训练”收敛</h2>
+              </div>
+            </div>
+            <p className="section-lead">
+              把这三个底层模块真正拆开看懂，再去读多模态、长上下文、推理加速或具身智能，你会发现它们全都在同一套骨架上换零件。
+            </p>
+            <ConvergenceParadigm onLocateModule={openModuleFromBelow} />
+          </section>
+        </main>
+      </div>
 
       {/* Minimal Footer */}
       <footer className="site-footer">
