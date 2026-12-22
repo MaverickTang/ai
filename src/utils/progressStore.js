@@ -2,12 +2,14 @@
  * Same-origin localStorage progress sync utilities for mavericreate.top.
  *
  * Strictly preserves sibling apps' exact storage schemas:
- * - llm-explainer:         localStorage['llm-explainer-completed-v1'] => { ch1: true, ... }
- * - heterospec--explainer: localStorage['heterospec-completed-v1']    => ['ch1', ...]
+ * - dl-foundations:        localStorage['dl-foundations-completed-v1'] => { ch1: true, ... }
+ * - llm-explainer:         localStorage['llm-explainer-completed-v1']  => { ch1: true, ... }
+ * - heterospec--explainer: localStorage['heterospec-completed-v1']     => ['ch1', ...]
  */
 
 import { MODULES } from '../data/portalData.js';
 
+export const DL_KEY = 'dl-foundations-completed-v1';
 export const LLM_KEY = 'llm-explainer-completed-v1';
 export const HETEROSPEC_KEY = 'heterospec-completed-v1';
 export const PORTAL_PREFS_KEY = 'ai-portal-prefs-v1';
@@ -37,8 +39,16 @@ function safeWriteJson(key, value) {
 }
 
 export function readCompletedMap() {
+  const dlRaw = safeReadJson(DL_KEY, {});
   const llmRaw = safeReadJson(LLM_KEY, {});
   const hsRaw = safeReadJson(HETEROSPEC_KEY, []);
+
+  const dlSet = new Set();
+  if (dlRaw && typeof dlRaw === 'object' && !Array.isArray(dlRaw)) {
+    Object.entries(dlRaw).forEach(([chId, val]) => {
+      if (val) dlSet.add(chId);
+    });
+  }
 
   const llmSet = new Set();
   if (llmRaw && typeof llmRaw === 'object' && !Array.isArray(llmRaw)) {
@@ -55,6 +65,7 @@ export function readCompletedMap() {
   }
 
   return {
+    'dl-foundations': dlSet,
     'llm-explainer': llmSet,
     heterospec: hsSet,
   };
@@ -62,6 +73,7 @@ export function readCompletedMap() {
 
 export function writeModuleChapterToggle(moduleId, chapterId, currentMap) {
   const next = {
+    'dl-foundations': new Set(currentMap['dl-foundations']),
     'llm-explainer': new Set(currentMap['llm-explainer']),
     heterospec: new Set(currentMap.heterospec),
   };
@@ -75,7 +87,13 @@ export function writeModuleChapterToggle(moduleId, chapterId, currentMap) {
     target.add(chapterId);
   }
 
-  if (moduleId === 'llm-explainer') {
+  if (moduleId === 'dl-foundations') {
+    const obj = {};
+    target.forEach((id) => {
+      obj[id] = true;
+    });
+    safeWriteJson(DL_KEY, obj);
+  } else if (moduleId === 'llm-explainer') {
     const obj = {};
     target.forEach((id) => {
       obj[id] = true;
@@ -89,9 +107,11 @@ export function writeModuleChapterToggle(moduleId, chapterId, currentMap) {
 }
 
 export function clearAllProgress() {
+  safeWriteJson(DL_KEY, {});
   safeWriteJson(LLM_KEY, {});
   safeWriteJson(HETEROSPEC_KEY, []);
   return {
+    'dl-foundations': new Set(),
     'llm-explainer': new Set(),
     heterospec: new Set(),
   };

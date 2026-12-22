@@ -73,7 +73,7 @@ flowchart LR
 
 | 层级 | 模块 / 方向 | 核心知识点清单 | 与 `llm-explainer` 的衔接点 | 状态 |
 |---|---|---|---|---|
-| **L0 通用地基** | 深度学习基础 | 线性模型、损失函数、反向传播链式法则动画、SGD/Adam、过拟合与正则化、CNN 局部卷积与 RNN 简史 | 补全第 1 章之前的数学直觉，并为视觉篇的 CNN → ViT 对比铺路 | 规划池 |
+| **L0 通用地基** | `dl-foundations` | 线性代数（`Z=XWᵀ` / 点积 / 广播）、概率论（高斯 / MLE / KL）、微积分（梯度 / 链式法则）、感知器与 MLP 折纸、计算图反传与优化器、ResNet 残差高速路、RNN/GRU/LSTM、CNN 滑窗卷积与池化 | 补全第 1 章之前的数学直觉与经典网络演进，为视觉篇 CNN → ViT 对比铺路 | ✅ 已上线 |
 | **L1 核心主干** | `llm-explainer` | ① 神经元与矩阵乘法 → ② 分词与 RoPE → ③ Self-Attention 与因果掩码 → ④ RMSNorm/残差/FFN/LM Head → ⑤ Prefill/Decode、KV Cache 与 EOS 停机 → ⑥ 预训练/SFT/RLHF/RAG/CoT | 全系列共用底座与设计范本 | ✅ 已完成 |
 | **L2 多模态与视觉** | `vlm-explainer` | CNN 感受野 → ViT（图像切 Patch = Token，去掉因果掩码）→ CLIP/SigLIP 图文对齐 → VLM（ViT + Projector + LLM）→ Diffusion 与 DiT 去噪 → Unified Any-to-Any 自回归统一 | 直接复用第 2 章向量空间、第 3/4 章 Transformer Block | 规划池 |
 | **L2 推理系统与效率** | `ai-systems` | Decode `w=1` Memory-Bound 带宽墙 → 量化（INT8/INT4/FP8）→ FlashAttention（SRAM/HBM 分块）→ PagedAttention（KV 分页）→ 标准投机解码（`w>1` 草拟 + 并行验证 + KV 裁剪） | 紧接第 5 章 KV Cache 与带宽瓶颈 | 规划池 |
@@ -154,7 +154,8 @@ git push -u origin main
 | **Milestone 0** | 修复 `llm-explainer` 线上白屏 | 在仓库设置中将 Pages Source 切换为 `GitHub Actions` 并重跑 workflow，确认 `https://mavericreate.top/llm-explainer/` 正常访问（已扩展至 7 章，含 AI Infra 硬件篇） | ✅ 已上线 |
 | **Milestone 1** | **HeteroSpec 论文解读站**（近期重点） | 新建独立仓库 `MaverickTang/heterospec--explainer`（`https://mavericreate.top/heterospec--explainer/`）：6 章拆解 RefBound 主线、Split-K 切点、H/P/F/O 调度定理、J9 最长前缀、整机验证与 `w=2` 盈亏线 | ✅ 已上线 |
 | **Milestone 2** | **AI 学科总门户 `/ai/`** | 新建 `MaverickTang/ai`（`https://mavericreate.top/ai/`），上线可点击的 4 层 AI 知识星图、同域 `localStorage` 学习进度汇总与专题目录；已将本规划文档迁入 `docs/` | ✅ 已上线 |
-| **Milestone 3+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮：**多模态与视觉篇（VLM / DiT）** → **推理系统与效率篇** → **强化学习与 GRPO 篇** → **L0 通用地基篇** | 长期演进 |
+| **Milestone 3** | **L0 深度学习地基站 `dl-foundations`** | 新建独立仓库 `MaverickTang/dl-foundations`（`https://mavericreate.top/dl-foundations/`）：8 章交互动画与微步训练拆解，覆盖数学基础、MLP、反传与优化器、ResNet、RNN/GRU/LSTM 与 CNN | ✅ 已上线 |
+| **Milestone 4+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮 L2 演进分支：**多模态与视觉篇（VLM / DiT）** → **推理系统与效率篇** → **长上下文与架构演进** → **强化学习与 GRPO 篇** → **Agent / VLA** | 长期演进 |
 
 ---
 
