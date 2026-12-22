@@ -14,60 +14,82 @@ export const SITE_META = {
   footerLeft: 'Remus (Haotian) Tang · Mavericreate AI Atlas',
 };
 
-export const HERO_CONTENT = {
-  eyebrow: 'MAVERICREATE · AI INTERACTIVE ATLAS',
-  title: '把整个人工智能学科，收拢进一张能点开看懂的星图。',
-  subtitle:
-    '按“学透一个、点亮一个”的节奏，把通用 AI 科普与个人前沿论文串成依赖图。所有已上线站点同挂载于 mavericreate.top，阅读进度自动同步。',
-};
-
 export const CONVERGENCE_PILLARS = [
   {
     id: 'token',
     num: '01',
     code: 'UNIVERSAL INTERFACE',
-    title: '万物皆 Token',
+    title: '万物皆 Token：先把不同世界压成同一张矩阵',
     tone: 'q',
     summary:
-      '过去不同模态各有专用特征和网络——文本靠 RNN、视觉靠 CNN、音频靠声学帧、机器人靠控制向量，彼此很难通用。现在大家做的第一件事越来越一致：先切成一串统一形状的向量（Token）。',
-    points: [
-      '文本：BPE 子词切分 → 词表编号 → Embedding 向量序列',
-      '视觉：ViT 把图片切成小方块（Patch），或经 VAE 压成潜空间 Token',
-      '音频：Codec 把连续波形离散成可预测的声学 / 语义码本',
-      '具身：VLA 把机械臂位姿、夹爪开合也离散化成动作 Token',
+      '过去每种模态都有一套“方言”——文本用词袋和 RNN，图片用卷积核滑窗，音频用梅尔频谱，机器人靠手工控制向量。彼此数据格式不同，架构和算子完全没法通用。现代 AI 做的第一件事很简单粗暴：把任何输入都切成统一形状的 [N, d] 向量序列。',
+    details: [
+      {
+        label: '离散 Token（分类预测）',
+        text: '文本经 BPE 切子词、音频经 Codec 量化成码本编号、动作（VLA）把连续关节位姿分桶。它们本质上都是“查词表 → 输出概率分布 → 交叉熵训练”。',
+      },
+      {
+        label: '连续 Token（去噪 / 流匹配）',
+        text: '图像/视频在 ViT 中切 Patch 或经 VAE 压成潜空间块，直接保留连续浮点向量，配合 Diffusion / DiT 逐步预测噪声或速度场。',
+      },
+      {
+        label: '为什么这步最关键？',
+        text: '一旦文字、图片、声音、动作全都变成了同样的 [N, d] 行向量，就能直接上下拼接（Concat）进同一个序列，让注意力跨模态自由对齐。',
+      },
     ],
-    takeaway: '一旦输入接口全部统一成 [序列长度, 维度] 矩阵，下游模型与硬件算子就能彻底复用。',
+    takeaway: '统一表示接口把“做 AI”从四个互不相通的学科，变成一套矩阵接口的复用游戏。',
   },
   {
     id: 'backbone',
     num: '02',
     code: 'UNIFIED ENGINE',
-    title: 'Transformer 骨干',
+    title: 'Transformer 骨干：同一组积木，拧三个旋钮',
     tone: 'k',
     summary:
-      'Token 进门后，几乎都流经同一套计算积木：Self-Attention 负责“跨位置汇总上下文”，FFN 负责“每个位置闭门加工”，残差与归一化稳住深层训练。所谓各分支差异，大多只是拧动几个核心旋钮。',
-    points: [
-      '改掩码：因果下三角用于自回归 LLM，双向全可见用于 ViT 与去噪 DiT',
-      '改稀疏与长度：MoE 稀疏激活专家，RoPE 外推、Ring Attention 与 Mamba 应对长上下文',
-      '抠硬件极限：量化少搬字节、FlashAttention 分块、PagedAttention 分页与投机解码切点',
+      'Token 进门后，几乎都流经同一套计算块：RMSNorm 稳住量级，Self-Attention 负责让位置之间“开会汇总信息”，FFN 负责让每个位置“闭门检索记忆并做非线性变换”，残差直连防止深层梯度消失。各方向的架构创新，大多只是在拧动三个旋钮。',
+    details: [
+      {
+        label: '旋钮 A · 掩码（信息流方向）',
+        text: '自回归 LLM 必须戴上“因果下三角掩码”防止偷看未来；视觉理解 ViT 与生成 DiT 去掉因果限制，让所有 Patch 双向互看。',
+      },
+      {
+        label: '旋钮 B · 容量与长度（稀疏与线性化）',
+        text: '当稠密算力与 O(N²) 显存撞墙：把 FFN 拆成 MoE 稀疏专家（只激活一小撮），用 RoPE 外推 / Ring Attention 撑长文，或探索 Linear Attention / Mamba 状态空间。',
+      },
+      {
+        label: '旋钮 C · 硬件极限（AI Infra 战场）',
+        text: 'Decode 阶段每次只进 1 行 Token（w=1），却要搬整套几十 GB 权重——卡在 HBM→SRAM 带宽墙。量化、FlashAttention、PagedAttention、投机解码与 RefBound Split-K 切点全都在解这个结。',
+      },
     ],
-    takeaway: '看懂一次 llm-explainer 的 Transformer Block 与 KV Cache，后面换方向不用从头学一套新框架。',
+    takeaway: '真正吃透一次 Transformer Block 和显存搬运规律，换到新子方向只需看它改了哪个旋钮。',
   },
   {
     id: 'training',
     num: '03',
     code: 'TWO-STAGE RECIPE',
-    title: '预训练 + 后训练',
+    title: '预训练 + 后训练：先攒世界底子，再练推理习惯',
     tone: 'hot',
     summary:
-      '同样一套骨干，能力是分两段“养”出来的：预训练先靠海量无标注数据的简单目标（预测下一个 Token 或去噪重建）把世界规律压进权重；后训练再教它听懂指令、学会权衡、会打草稿、会调工具。',
-    points: [
-      '预训练（Pre-training）：靠 Scaling Law 堆积通用表征与知识底座，算力消耗最大',
-      '监督微调（SFT）：用高质量问答/示范数据教会对话格式与任务习惯',
-      '强化与对齐（RLHF / DPO / GRPO）：对齐人类偏好，并激发长思维链（CoT）推理能力',
-      '外挂闭环（RAG / MCP / Agent）：把实时检索和外部工具接进来，补足静态权重短板',
+      '同一副骨架，能力不是一口气训出来的，而是分阶段“塑形”。预训练决定模型见过多少世界规律、上限有多高；后训练决定它听不听得懂指令、会不会打草稿反思、能不能安全可靠地接上外部工具。',
+    details: [
+      {
+        label: '预训练（Pre-training）· 压缩世界规律',
+        text: '在海量无标注数据上跑极简自监督目标（Next-Token 预测或去噪重建），遵循 Scaling Law 把语言、代码与常识压进权重。算力花销占大头。',
+      },
+      {
+        label: 'SFT → RLHF / DPO · 塑形指令与偏好',
+        text: '先用高质量示范问答（SFT）教它“怎么聊天、按什么格式答”；再用偏好对比（RLHF / DPO）对齐人类想要的诚实、条理与安全边界。',
+      },
+      {
+        label: 'GRPO 与 Test-time Scaling · 推理涌现',
+        text: '给数学/代码等可验证任务设计结果奖励，配合 GRPO 去掉沉重 Critic 网络。模型学会先在上下文写长思维链（CoT）自我纠错，把更多算力花在推理期。',
+      },
+      {
+        label: '外挂闭环（RAG / MCP / Agent）',
+        text: '权重是静态快照，无法记住今天的新闻或直接改文件。接上向量检索、MCP 工具协议与执行反馈后，模型才从“会答的百科”变成“能干活的系统”。',
+      },
     ],
-    takeaway: '预训练决定“底子有多厚”，后训练决定“有多好用、会不会想清楚再答”。',
+    takeaway: '预训练厚积“知识底子”，后训练与外挂工具决定“推理深度”和“真实生产力”。',
   },
 ];
 
@@ -120,9 +142,7 @@ export const LAYERS = [
     code: 'L0 · FOUNDATIONS',
     title: '通用地基',
     tier: 'layer1',
-    tierLabel: '第一层 · 通用 AI 科普体系',
     tone: 'v',
-    desc: '补齐第 1 章之前的数学直觉，也为 CNN → ViT 铺路。',
     x: 16,
     width: 196,
   },
@@ -131,9 +151,7 @@ export const LAYERS = [
     code: 'L1 · CORE SPINE',
     title: '核心主干',
     tier: 'layer1',
-    tierLabel: '第一层 · 通用 AI 科普体系',
     tone: 'q',
-    desc: '全系列共用底座与视觉范本，现代 AI 都挂在它后面。',
     x: 236,
     width: 212,
   },
@@ -142,9 +160,7 @@ export const LAYERS = [
     code: 'L2 · BRANCHES',
     title: '演进分支',
     tier: 'layer1',
-    tierLabel: '第一层 · 通用 AI 科普体系',
     tone: 'k',
-    desc: '多模态、推理系统、稀疏架构、强化学习与 Agent 五大方向。',
     x: 472,
     width: 274,
   },
@@ -153,9 +169,7 @@ export const LAYERS = [
     code: 'L3 · PAPERS',
     title: '前沿论文解读',
     tier: 'layer2',
-    tierLabel: '第二层 · 个人科研论文站',
     tone: 'hot',
-    desc: '独立仓库与简洁子路径，直连论文 README 与审稿阅读。',
     x: 770,
     width: 214,
   },
@@ -188,7 +202,7 @@ export const MODULES = [
       { id: 'plan-3', num: '规划 03', label: 'SGD、Momentum 与 Adam：下山路径实验' },
       { id: 'plan-4', num: '规划 04', label: 'CNN 与 RNN 简史：为什么最后收敛到 Transformer' },
     ],
-    graphPos: { x: 114, y: 324 },
+    graphPos: { x: 114, y: 304 },
   },
   {
     id: 'llm-explainer',
@@ -221,7 +235,7 @@ export const MODULES = [
       { id: 'ch6', num: '06', label: '对齐、幻觉与推理', anchor: '#ch6', desc: '预训练/SFT/RLHF、RAG、CoT 与 Agent' },
       { id: 'ch7', num: '07', label: '硬件与数据搬运', anchor: '#ch7', desc: 'SSD/PCIe/HBM/SRAM 分工与 Memory-Bound' },
     ],
-    graphPos: { x: 342, y: 324 },
+    graphPos: { x: 342, y: 304 },
   },
   {
     id: 'vlm-explainer',
@@ -249,7 +263,7 @@ export const MODULES = [
       { id: 'plan-3', num: '规划 03', label: 'VLM 架构：视觉编码器如何接进 LLM' },
       { id: 'plan-4', num: '规划 04', label: 'Diffusion 与 DiT：从噪声中一步步画图' },
     ],
-    graphPos: { x: 609, y: 152 },
+    graphPos: { x: 609, y: 144 },
   },
   {
     id: 'ai-systems',
@@ -277,7 +291,7 @@ export const MODULES = [
       { id: 'plan-3', num: '规划 03', label: 'FlashAttention：分块 tiling 与在线 Softmax' },
       { id: 'plan-4', num: '规划 04', label: 'PagedAttention 与标准投机解码入门' },
     ],
-    graphPos: { x: 609, y: 238 },
+    graphPos: { x: 609, y: 224 },
   },
   {
     id: 'arch-evolution',
@@ -304,7 +318,7 @@ export const MODULES = [
       { id: 'plan-2', num: '规划 02', label: '长上下文外推与 Ring Attention 接力' },
       { id: 'plan-3', num: '规划 03', label: 'Linear Attention 与 Mamba：绕开 O(N²)' },
     ],
-    graphPos: { x: 609, y: 324 },
+    graphPos: { x: 609, y: 304 },
   },
   {
     id: 'rl-explainer',
@@ -331,7 +345,7 @@ export const MODULES = [
       { id: 'plan-2', num: '规划 02', label: 'Policy Gradient 与 PPO 的稳定更新裁剪' },
       { id: 'plan-3', num: '规划 03', label: 'DPO 与 GRPO：为什么不再必须训一个大 Critic' },
     ],
-    graphPos: { x: 609, y: 410 },
+    graphPos: { x: 609, y: 384 },
   },
   {
     id: 'agent-embodied',
@@ -358,7 +372,7 @@ export const MODULES = [
       { id: 'plan-2', num: '规划 02', label: 'ReAct 记忆、反思与 Multi-Agent 调度' },
       { id: 'plan-3', num: '规划 03', label: 'VLA：把机械臂动作变成下一 Token 预测' },
     ],
-    graphPos: { x: 609, y: 496 },
+    graphPos: { x: 609, y: 464 },
   },
   {
     id: 'heterospec',
@@ -390,7 +404,7 @@ export const MODULES = [
       { id: 'ch5', num: '05', label: '提交与局部恢复', anchor: '#ch5', desc: 'Q5_K 切核陷阱、122/133 暴露与 R17 重算' },
       { id: 'ch6', num: '06', label: '耗时与工程边界', anchor: '#ch6', desc: 'KV 地址反转、漂移护栏与 w=2 盈亏线' },
     ],
-    graphPos: { x: 877, y: 238 },
+    graphPos: { x: 877, y: 224 },
   },
   {
     id: 'paper-next',
@@ -416,7 +430,7 @@ export const MODULES = [
       { id: 'plan-1', num: '预留 01', label: '低温 M3D / 神经形态硬件方向' },
       { id: 'plan-2', num: '预留 02', label: '新系统/架构论文交互复现站' },
     ],
-    graphPos: { x: 877, y: 410 },
+    graphPos: { x: 877, y: 384 },
   },
 ];
 
@@ -489,7 +503,7 @@ export const MILESTONES = [
   {
     phase: 'Milestone 2',
     title: 'AI 学科总门户 /ai/',
-    detail: '收拢为极简三段式入口：大收敛范式展开 + 4 层交互知识星图（含同域进度同步）+ 里程碑。',
+    detail: '开屏即 4 层知识星图 + 右侧详情抽屉（同域进度同步）+ 里程碑 + 现代 AI 大收敛深度图解。',
     status: 'done',
     statusLabel: '✅ 已上线',
     url: 'https://mavericreate.top/ai/',
