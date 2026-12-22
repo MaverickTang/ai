@@ -9,21 +9,110 @@ export const SITE_META = {
   homeUrl: 'https://mavericreate.top/',
   blogUrl: 'https://www.mavericreate.top/Blogs',
   githubUrl: 'https://github.com/MaverickTang/ai',
-  githubProfileUrl: 'https://github.com/MaverickTang',
   llmUrl: 'https://mavericreate.top/llm-explainer/',
   heterospecUrl: 'https://mavericreate.top/heterospec--explainer/',
-  footerLeft: 'Remus (Haotian) Tang · AI 学科交互知识星图（Mavericreate AI Atlas）',
+  footerLeft: 'Remus (Haotian) Tang · Mavericreate AI Atlas',
 };
 
 export const HERO_CONTENT = {
-  eyebrow: 'MAVERICREATE · AI INTERACTIVE ATLAS · L0 → L3',
-  title: '把整个人工智能学科，拆成一张能点开看懂的交互知识星图。',
+  eyebrow: 'MAVERICREATE · AI INTERACTIVE ATLAS',
+  title: '把整个人工智能学科，收拢进一张能点开看懂的星图。',
   subtitle:
-    '这里是 Mavericreate 交互图解系列的总门户。不追求一口气堆砌大而全的课程，而是按“学透一个、点亮一个”的节奏，把通用 AI 科普体系与个人前沿论文解读串成清晰依赖图。所有已上线站点均挂载在同域 mavericreate.top 下，阅读进度自动同步。',
-  calloutTitle: '怎么逛这个门户？',
-  calloutBody:
-    '先在下方 4 层知识星图里点亮你想看的路线：零基础可直接从 L1 核心主干（llm-explainer，7 章）入门；想直接看 GPU 算子与论文级推演，可沿着“推理系统与论文线”跳到 L3 的 HeteroSpec（RefBound，6 章）。虚线框代表规划池中的下一批专题。',
+    '按“学透一个、点亮一个”的节奏，把通用 AI 科普与个人前沿论文串成依赖图。所有已上线站点同挂载于 mavericreate.top，阅读进度自动同步。',
 };
+
+export const CONVERGENCE_PILLARS = [
+  {
+    id: 'token',
+    num: '01',
+    code: 'UNIVERSAL INTERFACE',
+    title: '万物皆 Token',
+    tone: 'q',
+    summary:
+      '过去不同模态各有专用特征和网络——文本靠 RNN、视觉靠 CNN、音频靠声学帧、机器人靠控制向量，彼此很难通用。现在大家做的第一件事越来越一致：先切成一串统一形状的向量（Token）。',
+    points: [
+      '文本：BPE 子词切分 → 词表编号 → Embedding 向量序列',
+      '视觉：ViT 把图片切成小方块（Patch），或经 VAE 压成潜空间 Token',
+      '音频：Codec 把连续波形离散成可预测的声学 / 语义码本',
+      '具身：VLA 把机械臂位姿、夹爪开合也离散化成动作 Token',
+    ],
+    takeaway: '一旦输入接口全部统一成 [序列长度, 维度] 矩阵，下游模型与硬件算子就能彻底复用。',
+  },
+  {
+    id: 'backbone',
+    num: '02',
+    code: 'UNIFIED ENGINE',
+    title: 'Transformer 骨干',
+    tone: 'k',
+    summary:
+      'Token 进门后，几乎都流经同一套计算积木：Self-Attention 负责“跨位置汇总上下文”，FFN 负责“每个位置闭门加工”，残差与归一化稳住深层训练。所谓各分支差异，大多只是拧动几个核心旋钮。',
+    points: [
+      '改掩码：因果下三角用于自回归 LLM，双向全可见用于 ViT 与去噪 DiT',
+      '改稀疏与长度：MoE 稀疏激活专家，RoPE 外推、Ring Attention 与 Mamba 应对长上下文',
+      '抠硬件极限：量化少搬字节、FlashAttention 分块、PagedAttention 分页与投机解码切点',
+    ],
+    takeaway: '看懂一次 llm-explainer 的 Transformer Block 与 KV Cache，后面换方向不用从头学一套新框架。',
+  },
+  {
+    id: 'training',
+    num: '03',
+    code: 'TWO-STAGE RECIPE',
+    title: '预训练 + 后训练',
+    tone: 'hot',
+    summary:
+      '同样一套骨干，能力是分两段“养”出来的：预训练先靠海量无标注数据的简单目标（预测下一个 Token 或去噪重建）把世界规律压进权重；后训练再教它听懂指令、学会权衡、会打草稿、会调工具。',
+    points: [
+      '预训练（Pre-training）：靠 Scaling Law 堆积通用表征与知识底座，算力消耗最大',
+      '监督微调（SFT）：用高质量问答/示范数据教会对话格式与任务习惯',
+      '强化与对齐（RLHF / DPO / GRPO）：对齐人类偏好，并激发长思维链（CoT）推理能力',
+      '外挂闭环（RAG / MCP / Agent）：把实时检索和外部工具接进来，补足静态权重短板',
+    ],
+    takeaway: '预训练决定“底子有多厚”，后训练决定“有多好用、会不会想清楚再答”。',
+  },
+];
+
+export const CONVERGENCE_EXAMPLES = [
+  {
+    id: 'llm',
+    label: '文本 LLM',
+    tone: 'q',
+    tokenStep: '文字经 BPE 切成子词编号，查 Embedding 加上 RoPE 位置编码。',
+    backboneStep: '因果掩码 Self-Attention + 残差 + RMSNorm + FFN，Decode 依赖 KV Cache。',
+    trainingStep: 'Next-Token 预训练 → SFT 问答格式 → RLHF/DPO/GRPO 对齐与 CoT 推理。',
+    targetModuleId: 'llm-explainer',
+    targetLabel: 'LLM 底座（已上线 7 章）',
+  },
+  {
+    id: 'vlm',
+    label: '多模态与视觉',
+    tone: 'w',
+    tokenStep: '图像切 Patch（ViT）或经 VAE 压成潜空间块，与文本 Token 拼进同一序列。',
+    backboneStep: '双向 Attention（理解/DiT 去噪）或 Projector 对齐后复用 LLM 骨干。',
+    trainingStep: 'CLIP / SigLIP 图文对比预训练 → 指令微调 → 偏好对齐生成质量。',
+    targetModuleId: 'vlm-explainer',
+    targetLabel: '多模态与视觉篇（规划池）',
+  },
+  {
+    id: 'systems',
+    label: '推理系统与论文',
+    tone: 'hot',
+    tokenStep: '重点关心每步喂几行 Token：单行 w=1（Decode）还是多行 w=3/5（投机验证）。',
+    backboneStep: '不改数学功能，专攻 HBM→SRAM 搬运墙、量化、FlashAttention 与 Split-K 切点。',
+    trainingStep: '沿用已训练好的权重（如 Phi-4），在严格数值一致性边界下追求更低延迟。',
+    targetModuleId: 'heterospec',
+    targetLabel: 'HeteroSpec 论文（已上线 6 章）',
+  },
+  {
+    id: 'vla',
+    label: 'Agent 与具身 VLA',
+    tone: 'k',
+    tokenStep: '摄像头图像、语言指令与机器人控制动作统一映射为同一组离散 Token。',
+    backboneStep: '多模态 Transformer 骨干同时做场景理解与下一步动作/工具调用预测。',
+    trainingStep: '多模态底座预训练 → 轨迹/工具示范 SFT → 环境反馈强化学习微调。',
+    targetModuleId: 'agent-embodied',
+    targetLabel: 'Agent 与具身 VLA（规划池）',
+  },
+];
 
 export const LAYERS = [
   {
@@ -351,54 +440,32 @@ export const LEARNING_PATHS = [
   {
     id: 'all',
     label: '全景星图',
-    shortDesc: '显示全部 4 层 8 专题与预留位',
     nodes: MODULES.map((m) => m.id),
-    statusText: '2 站已上线',
     tone: 'accent',
   },
   {
     id: 'systems-paper',
     label: '推理系统与论文线',
-    shortDesc: 'llm-explainer（Ch5/Ch7）→ 推理系统规划 → HeteroSpec（RefBound 6 章）',
-    steps: ['LLM 底座 第 5/7 章', '推理系统篇（规划中）', 'HeteroSpec 6 章（已上线）'],
     nodes: ['llm-explainer', 'ai-systems', 'heterospec'],
-    statusText: '主线已打通',
     tone: 'hot',
-    eta: '约 2–3 小时',
-    recommendedModule: 'heterospec',
   },
   {
     id: 'beginner',
     label: '零基础直通 LLM',
-    shortDesc: '先理解 L0 直觉（规划中），或直接从 llm-explainer 第 1 章交互玩起',
-    steps: ['DL 地基（按需补齐）', 'LLM 底座 1–4 章（原理）', 'LLM 底座 5–7 章（系统）'],
     nodes: ['dl-foundations', 'llm-explainer'],
-    statusText: '核心 7 章已上线',
     tone: 'q',
-    eta: '约 1.5–2 小时',
-    recommendedModule: 'llm-explainer',
   },
   {
     id: 'multimodal',
     label: '多模态与视觉',
-    shortDesc: '从 Transformer 骨干长出 ViT、CLIP、VLM 与 DiT 生成模型',
-    steps: ['LLM 底座（2/3/4 章）', 'VLM / DiT 视觉篇', 'Agent & VLA 具身'],
     nodes: ['dl-foundations', 'llm-explainer', 'vlm-explainer', 'agent-embodied'],
-    statusText: '前置已上线',
     tone: 'w',
-    eta: '后续更新',
-    recommendedModule: 'vlm-explainer',
   },
   {
     id: 'rl-reasoning',
     label: '强化学习与推理涌现',
-    shortDesc: '从第 6 章 RLHF / CoT 接力到 PPO、DPO、GRPO 与 Agent 闭环',
-    steps: ['LLM 底座 第 6 章', 'RL / GRPO 推理篇', 'Agent 与工具规划'],
     nodes: ['llm-explainer', 'rl-explainer', 'agent-embodied'],
-    statusText: '前置已上线',
     tone: 'v',
-    eta: '后续更新',
-    recommendedModule: 'rl-explainer',
   },
 ];
 
@@ -406,7 +473,7 @@ export const MILESTONES = [
   {
     phase: 'Milestone 0',
     title: 'llm-explainer 线上部署与扩编',
-    detail: 'Pages Source 切换为 GitHub Actions，并扩充至 7 章（含第 7 章 AI Infra 硬件搬运图解）。',
+    detail: 'Pages 切换为 GitHub Actions 构建发布，内容扩充至 7 章（含第 7 章 AI Infra 硬件搬运图解）。',
     status: 'done',
     statusLabel: '✅ 已上线',
     url: 'https://mavericreate.top/llm-explainer/',
@@ -414,7 +481,7 @@ export const MILESTONES = [
   {
     phase: 'Milestone 1',
     title: 'HeteroSpec · RefBound 论文解读站',
-    detail: '独立仓库 MaverickTang/heterospec--explainer 上线 6 章互动模拟，覆盖切点、J9、R17 与 w=2 盈亏线。',
+    detail: '独立仓库上线 6 章互动模拟，覆盖 Split-K 切点、H/P/F/O 调度、J9、R17 恢复与 w=2 盈亏线。',
     status: 'done',
     statusLabel: '✅ 已上线',
     url: 'https://mavericreate.top/heterospec--explainer/',
@@ -422,9 +489,9 @@ export const MILESTONES = [
   {
     phase: 'Milestone 2',
     title: 'AI 学科总门户 /ai/',
-    detail: '上线 4 层交互知识星图、同域 localStorage 进度同步、专题目录与学科速查，并将路线图迁入 docs/。',
-    status: 'current',
-    statusLabel: '● 当前建设',
+    detail: '收拢为极简三段式入口：大收敛范式展开 + 4 层交互知识星图（含同域进度同步）+ 里程碑。',
+    status: 'done',
+    statusLabel: '✅ 已上线',
     url: 'https://mavericreate.top/ai/',
   },
   {
@@ -437,29 +504,4 @@ export const MILESTONES = [
   },
 ];
 
-export const GLOSSARY_ITEMS = [
-  { term: 'Token', layer: 'L1', moduleId: 'llm-explainer', tone: 'q', def: '文本经过 BPE 等子词分词器切分后的最小处理单位，模型眼里只认它的编号和向量。' },
-  { term: 'Embedding（词向量）', layer: 'L1', moduleId: 'llm-explainer', tone: 'q', def: '把离散 Token 编号映射成连续稠密向量，让意思相近的词在高维空间距离更近。' },
-  { term: 'RoPE（旋转位置编码）', layer: 'L1', moduleId: 'llm-explainer', tone: 'q', def: '通过向量旋转把相对位置信息注入 Q/K 点积中，也是后续长上下文外推的基础。' },
-  { term: 'Self-Attention', layer: 'L1', moduleId: 'llm-explainer', tone: 'w', def: '让每个词通过 Q·Kᵀ/√d 给历史所有词打分并按权重汇总 V，是 Transformer 的核心通信层。' },
-  { term: 'KV Cache', layer: 'L1', moduleId: 'llm-explainer', tone: 'kv', def: '推理时把历史词的 Key 和 Value 缓存在显存里，Decode 阶段每吐 1 个字不必重算上文。' },
-  { term: 'Memory-Bound（带宽墙）', layer: 'L1', moduleId: 'llm-explainer', tone: 'hot', def: 'Decode 单步计算量很小，却要把整套模型权重与 KV 从 HBM 搬进 SRAM，耗时卡在搬运带宽而非算力。' },
-  { term: '反向传播（Backprop）', layer: 'L0', moduleId: 'dl-foundations', tone: 'v', def: '利用链式法则从输出误差往回逐层计算梯度，告诉每个权重旋钮应该往哪个方向微调。' },
-  { term: 'ViT Patch', layer: 'L2', moduleId: 'vlm-explainer', tone: 'w', def: '把二维图像切成固定大小的小方块并展平成向量序列，让图片也能直接送进 Transformer。' },
-  { term: 'CLIP / SigLIP', layer: 'L2', moduleId: 'vlm-explainer', tone: 'w', def: '通过图文对比学习，把图片向量与对应文字描述拉到同一个共享语义空间里。' },
-  { term: 'DiT（Diffusion Transformer）', layer: 'L2', moduleId: 'vlm-explainer', tone: 'w', def: '用 Transformer 骨干取代传统 U-Net 来预测去噪步骤，统一了图像/视频生成的扩展规律。' },
-  { term: '量化（INT8 / INT4 / FP8）', layer: 'L2', moduleId: 'ai-systems', tone: 'kv', def: '降低权重或激活值的比特位宽，直接减少 HBM 搬运字节数和显存占用。' },
-  { term: 'FlashAttention', layer: 'L2', moduleId: 'ai-systems', tone: 'kv', def: '在 SRAM 内分块 tiling 计算注意力与在线 Softmax，避免把巨大的 N×N 中间矩阵写回 HBM。' },
-  { term: 'PagedAttention', layer: 'L2', moduleId: 'ai-systems', tone: 'kv', def: '借用操作系统虚拟内存分页思路管理 KV Cache，消除长短请求混跑带来的显存碎片。' },
-  { term: 'MoE（混合专家）', layer: 'L2', moduleId: 'arch-evolution', tone: 'k', def: '把稠密 FFN 拆成多个专家并用 Router 按 Token 稀疏激活，扩大总容量的同时控制单步计算量。' },
-  { term: 'Mamba / SSM', layer: 'L2', moduleId: 'arch-evolution', tone: 'k', def: '用选择性状态空间压缩历史信息，试图以线性复杂度 O(N) 缓解长上下文的注意力开销。' },
-  { term: 'PPO / DPO / GRPO', layer: 'L2', moduleId: 'rl-explainer', tone: 'v', def: '后训练对齐与推理强化算法：GRPO 通过组内相对优势去掉独立 Critic 网络，大幅降低显存负担。' },
-  { term: 'MCP（Model Context Protocol）', layer: 'L2', moduleId: 'agent-embodied', tone: 'q', def: '连接大模型与外部工具、数据源的统一协议，让 Agent 调用能力更加模块化。' },
-  { term: 'VLA（Vision-Language-Action）', layer: 'L2', moduleId: 'agent-embodied', tone: 'q', def: '把视觉输入、语言指令与机器人控制动作统一 Token 化，使大模型直接输出动作序列。' },
-  { term: '投机解码（Speculative Decoding）', layer: 'L3', moduleId: 'heterospec', tone: 'hot', def: '用廉价草稿先猜多个词再让大模型一次并行验证（w>1），搬一次权重争取提交多个词。' },
-  { term: 'Split-K 内部切点 Cₕ', layer: 'L3', moduleId: 'heterospec', tone: 'hot', def: 'RefBound 的核心几何对象：由于浮点归约不满足结合律，单头内部的归并分界线决定数值是否与 w=1 逐位一致。' },
-  { term: 'H / P / F / O 调度策略', layer: 'L3', moduleId: 'heterospec', tone: 'hot', def: '四种将 JD 个输出单元切分给 G 个工作块的方案：零相位 H、统一相位 P、自由块长 F 与查询优先 O。' },
-];
-
-export const LAYER_MAP = Object.fromEntries(LAYERS.map((l) => [l.id, l]));
 export const MODULE_MAP = Object.fromEntries(MODULES.map((m) => [m.id, m]));
