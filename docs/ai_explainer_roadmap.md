@@ -28,7 +28,7 @@ flowchart TD
     subgraph Layer1["第一层 · 通用 AI 科普体系"]
         Hub["/ai/\nMaverickTang/ai\nAI 学科交互知识星图（总门户）"]
         LLM["/llm-explainer/\nMaverickTang/llm-explainer\n✅ 6 章通用 LLM 底座（已完成）"]
-        VLM["/vlm-explainer/\n多模态与视觉篇（计划中）"]
+        VLM["/vlm-explainer/\n✅ 6 章多模态与视觉（已上线）"]
         RL["/rl-explainer/\n强化学习与推理篇（计划中）"]
         Sys["/ai-systems/\n推理系统与效率篇（计划中）"]
         Found["/dl-foundations/\nL0 机器学习与深度学习地基（按需补齐）"]
@@ -75,7 +75,7 @@ flowchart LR
 |---|---|---|---|---|
 | **L0 通用地基** | `dl-foundations` | 线性代数（`Z=XWᵀ` / 点积 / 广播）、概率论（高斯 / MLE / KL）、微积分（梯度 / 链式法则）、感知器与 MLP 折纸、计算图反传与优化器、ResNet 残差高速路、RNN/GRU/LSTM、CNN 滑窗卷积与池化 | 补全第 1 章之前的数学直觉与经典网络演进，为视觉篇 CNN → ViT 对比铺路 | ✅ 已上线 |
 | **L1 核心主干** | `llm-explainer` | ① 神经元与矩阵乘法 → ② 分词与 RoPE → ③ Self-Attention 与因果掩码 → ④ RMSNorm/残差/FFN/LM Head → ⑤ Prefill/Decode、KV Cache 与 EOS 停机 → ⑥ 预训练/SFT/RLHF/RAG/CoT | 全系列共用底座与设计范本 | ✅ 已完成 |
-| **L2 多模态与视觉** | `vlm-explainer` | CNN 感受野 → ViT（图像切 Patch = Token，去掉因果掩码）→ CLIP/SigLIP 图文对齐 → VLM（ViT + Projector + LLM）→ Diffusion 与 DiT 去噪 → Unified Any-to-Any 自回归统一 | 直接复用第 2 章向量空间、第 3/4 章 Transformer Block | 规划池 |
+| **L2 多模态与视觉** | `vlm-explainer` | CNN 感受野 → ViT（图像切 Patch = Token，去掉因果掩码）→ CLIP/SigLIP 图文对齐 → VLM（ViT + Projector + LLM）→ Diffusion 与 DiT 去噪 → Unified Any-to-Any 自回归统一 | 直接复用第 2 章向量空间、第 3/4 章 Transformer Block | ✅ 已上线 |
 | **L2 推理系统与效率** | `ai-systems` | Decode `w=1` Memory-Bound 带宽墙 → 量化（INT8/INT4/FP8）→ FlashAttention（SRAM/HBM 分块）→ PagedAttention（KV 分页）→ 标准投机解码（`w>1` 草拟 + 并行验证 + KV 裁剪） | 紧接第 5 章 KV Cache 与带宽瓶颈 | 规划池 |
 | **L2 架构演进** | 长上下文与稀疏化 | MoE 混合专家（稀疏 FFN Router）、RoPE 外推与 Ring Attention、Linear Attention / Mamba（SSM） | 紧接第 3、4 章 Attention 与 FFN | 规划池 |
 | **L2 强化学习与决策** | `rl-explainer` | MDP、价值函数 / Q-Learning、Policy Gradient → PPO / DPO / GRPO（打通 AlphaGo、机器人与 DeepSeek-R1 长思维链涌现） | 紧接第 6 章 RLHF 与 CoT | 规划池 |
@@ -155,7 +155,8 @@ git push -u origin main
 | **Milestone 1** | **HeteroSpec 论文解读站**（近期重点） | 新建独立仓库 `MaverickTang/heterospec--explainer`（`https://mavericreate.top/heterospec--explainer/`）：6 章拆解 RefBound 主线、Split-K 切点、H/P/F/O 调度定理、J9 最长前缀、整机验证与 `w=2` 盈亏线 | ✅ 已上线 |
 | **Milestone 2** | **AI 学科总门户 `/ai/`** | 新建 `MaverickTang/ai`（`https://mavericreate.top/ai/`），上线可点击的 4 层 AI 知识星图、同域 `localStorage` 学习进度汇总与专题目录；已将本规划文档迁入 `docs/` | ✅ 已上线 |
 | **Milestone 3** | **L0 深度学习地基站 `dl-foundations`** | 新建独立仓库 `MaverickTang/dl-foundations`（`https://mavericreate.top/dl-foundations/`）：8 章交互动画与微步训练拆解，覆盖数学基础、MLP、反传与优化器、ResNet、RNN/GRU/LSTM 与 CNN | ✅ 已上线 |
-| **Milestone 4+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮 L2 演进分支：**多模态与视觉篇（VLM / DiT）** → **推理系统与效率篇** → **长上下文与架构演进** → **强化学习与 GRPO 篇** → **Agent / VLA** | 长期演进 |
+| **Milestone 4** | **L2 多模态与视觉站 `vlm-explainer`** | 新建独立仓库 `MaverickTang/vlm-explainer`（`https://mavericreate.top/vlm-explainer/`）：6 章交互图解与真实 PyTorch 迷你权重推理 + KaTeX 逐步公式链，覆盖 ViT、CLIP/SigLIP、VLM、Latent Diffusion、DiT/Flow 与 Any-to-Any/VLA | ✅ 已上线 |
+| **Milestone 5+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮其余 L2 演进分支：**推理系统与效率篇** → **长上下文与架构演进** → **强化学习与 GRPO 篇** → **Agent / VLA** | 长期演进 |
 
 ---
 
