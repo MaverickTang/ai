@@ -5,6 +5,7 @@
  * - dl-foundations:        localStorage['dl-foundations-completed-v1'] => { ch1: true, ... }
  * - llm-explainer:         localStorage['llm-explainer-completed-v1']  => { ch1: true, ... }
  * - vlm-explainer:         localStorage['vlm-explainer-completed-v1']  => { ch1: true, ... }
+ * - ai-infra:              localStorage['ai-infra-completed-v1']       => { ch1: true, ... }
  * - heterospec--explainer: localStorage['heterospec-completed-v1']     => ['ch1', ...]
  */
 
@@ -13,6 +14,7 @@ import { MODULES } from '../data/portalData.js';
 export const DL_KEY = 'dl-foundations-completed-v1';
 export const LLM_KEY = 'llm-explainer-completed-v1';
 export const VLM_KEY = 'vlm-explainer-completed-v1';
+export const AI_INFRA_KEY = 'ai-infra-completed-v1';
 export const HETEROSPEC_KEY = 'heterospec-completed-v1';
 export const PORTAL_PREFS_KEY = 'ai-portal-prefs-v1';
 
@@ -44,6 +46,7 @@ export function readCompletedMap() {
   const dlRaw = safeReadJson(DL_KEY, {});
   const llmRaw = safeReadJson(LLM_KEY, {});
   const vlmRaw = safeReadJson(VLM_KEY, {});
+  const infraRaw = safeReadJson(AI_INFRA_KEY, {});
   const hsRaw = safeReadJson(HETEROSPEC_KEY, []);
 
   const dlSet = new Set();
@@ -67,6 +70,13 @@ export function readCompletedMap() {
     });
   }
 
+  const infraSet = new Set();
+  if (infraRaw && typeof infraRaw === 'object' && !Array.isArray(infraRaw)) {
+    Object.entries(infraRaw).forEach(([chId, val]) => {
+      if (val) infraSet.add(chId);
+    });
+  }
+
   const hsSet = new Set();
   if (Array.isArray(hsRaw)) {
     hsRaw.forEach((chId) => {
@@ -78,6 +88,7 @@ export function readCompletedMap() {
     'dl-foundations': dlSet,
     'llm-explainer': llmSet,
     'vlm-explainer': vlmSet,
+    'ai-infra': infraSet,
     heterospec: hsSet,
   };
 }
@@ -87,6 +98,7 @@ export function writeModuleChapterToggle(moduleId, chapterId, currentMap) {
     'dl-foundations': new Set(currentMap['dl-foundations']),
     'llm-explainer': new Set(currentMap['llm-explainer']),
     'vlm-explainer': new Set(currentMap['vlm-explainer']),
+    'ai-infra': new Set(currentMap['ai-infra']),
     heterospec: new Set(currentMap.heterospec),
   };
 
@@ -117,6 +129,12 @@ export function writeModuleChapterToggle(moduleId, chapterId, currentMap) {
       obj[id] = true;
     });
     safeWriteJson(VLM_KEY, obj);
+  } else if (moduleId === 'ai-infra') {
+    const obj = {};
+    target.forEach((id) => {
+      obj[id] = true;
+    });
+    safeWriteJson(AI_INFRA_KEY, obj);
   } else if (moduleId === 'heterospec') {
     safeWriteJson(HETEROSPEC_KEY, Array.from(target));
   }
@@ -128,11 +146,13 @@ export function clearAllProgress() {
   safeWriteJson(DL_KEY, {});
   safeWriteJson(LLM_KEY, {});
   safeWriteJson(VLM_KEY, {});
+  safeWriteJson(AI_INFRA_KEY, {});
   safeWriteJson(HETEROSPEC_KEY, []);
   return {
     'dl-foundations': new Set(),
     'llm-explainer': new Set(),
     'vlm-explainer': new Set(),
+    'ai-infra': new Set(),
     heterospec: new Set(),
   };
 }
