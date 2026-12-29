@@ -396,7 +396,7 @@ export const MODULES = [
     chapters: [
       { id: 'ch1', num: '01', label: '入门与整体架构', anchor: '#ch1', desc: '三要素边界、ReAct 循环、Harness 五要素与编排选型' },
       { id: 'ch2', num: '02', label: '上下文工程', anchor: '#ch2', desc: 'KV Cache 静态前缀、渐进披露 Skills 与隔离压缩' },
-      { id: 'ch3', num: '03', label: '用户记忆与知识库', anchor: '#ch3', desc: '四层记忆、BM25+Dense RRF 融合与文件系统范式' },
+      { id: 'ch3', num: '03', label: '用户记忆与知识库', anchor: '#ch3', desc: '三层能力与四种存储形态、BM25+Dense RRF 融合与文件系统范式' },
       { id: 'ch4', num: '04', label: '工具设计与管理', anchor: '#ch4', desc: '工具三分类、MCP 统一插口、动态路由与沙箱确认' },
       { id: 'ch5', num: '05', label: 'Coding 与通用 Agent', anchor: '#ch5', desc: '精确块替换、测试自愈闭环与代码自举元能力' },
       { id: 'ch6', num: '06', label: '观察与动作空间扩展', anchor: '#ch6', desc: '异步事件唤醒、全双工语音、SoM 桌面与具身 VLA' },
