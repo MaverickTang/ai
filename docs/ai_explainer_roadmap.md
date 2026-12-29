@@ -31,6 +31,7 @@ flowchart TD
         VLM["/vlm-explainer/\n✅ 6 章多模态与视觉（已上线）"]
         RL["/rl-explainer/\n强化学习与推理篇（计划中）"]
         Sys["/ai-infra/\n✅ 12 章 AI Infra 交互指南（已上线）"]
+        Agent["/ai-agent/\n✅ 10 章 AI Agent 实战手册（已上线）"]
         Found["/dl-foundations/\nL0 机器学习与深度学习地基（按需补齐）"]
     end
 
@@ -46,6 +47,7 @@ flowchart TD
     Hub --> VLM
     Hub --> RL
     Hub --> Sys
+    Hub --> Agent
     Sys -. "前沿论文延伸" .-> HS
     Hub -. "科研专题" .-> FuturePaper
 ```
@@ -79,7 +81,7 @@ flowchart LR
 | **L2 AI Infra 专题** | `ai-infra` | 12 章量化分析与系统设计：Roofline、KV 膨胀、能耗墙、算子融合、超节点与网络、分布式推训、沙箱调度与端边云协同 | 紧接第 5 章 KV Cache 与第 7 章带宽瓶颈 | ✅ 已上线 |
 | **L2 架构演进** | 长上下文与稀疏化 | MoE 混合专家（稀疏 FFN Router）、RoPE 外推与 Ring Attention、Linear Attention / Mamba（SSM） | 紧接第 3、4 章 Attention 与 FFN | 规划池 |
 | **L2 强化学习与决策** | `rl-explainer` | MDP、价值函数 / Q-Learning、Policy Gradient → PPO / DPO / GRPO（打通 AlphaGo、机器人与 DeepSeek-R1 长思维链涌现） | 紧接第 6 章 RLHF 与 CoT | 规划池 |
-| **L2 Agent 与具身** | Agent & VLA | 向量检索、Function Calling / MCP 协议、记忆与规划（ReAct）、Multi-Agent、VLA（动作 Token 化） | 紧接第 6 章 RAG 与工具调用 | 规划池 |
+| **L2 Agent 与具身** | `ai-agent` | 10 章交互式实战手册：Harness、上下文工程、混合检索与文件系统记忆、MCP、Coding Agent、交互扩展、评估、后训练、持续进化与多 Agent 协作 | 紧接第 6 章 RAG 与工具调用，呼应多模态视觉、AI Infra 与 RL | ✅ 已上线 |
 | **L3 论文解读** | `heterospec` 等 | 从标准投机解码过渡到 HeteroSpec 论文的动机、异构设计、关键算子/公式与消融实验对比 | 挂载于个人主页与 L2 推理系统之下 | 🔜 下一站 |
 
 ---
@@ -157,7 +159,8 @@ git push -u origin main
 | **Milestone 3** | **L0 深度学习地基站 `dl-foundations`** | 新建独立仓库 `MaverickTang/dl-foundations`（`https://mavericreate.top/dl-foundations/`）：8 章交互动画与微步训练拆解，覆盖数学基础、MLP、反传与优化器、ResNet、RNN/GRU/LSTM 与 CNN | ✅ 已上线 |
 | **Milestone 4** | **L2 多模态与视觉站 `vlm-explainer`** | 新建独立仓库 `MaverickTang/vlm-explainer`（`https://mavericreate.top/vlm-explainer/`）：6 章交互图解与真实 PyTorch 迷你权重推理 + KaTeX 逐步公式链，覆盖 ViT、CLIP/SigLIP、VLM、Latent Diffusion、DiT/Flow 与 Any-to-Any/VLA | ✅ 已上线 |
 | **Milestone 5** | **L2 AI Infra 专题站 `ai-infra`** | 新建独立仓库 `MaverickTang/ai-infra`（`https://mavericreate.top/ai-infra/`）：12 章交互实验与离线 KaTeX 逐步公式链（281 条公式审计全过），覆盖 Roofline、芯片能耗、算子、超节点、网络、分布式推训、沙箱调度与端边云协同 | ✅ 已上线 |
-| **Milestone 6+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮其余 L2 演进分支：**长上下文与架构演进** → **强化学习与 GRPO 篇** → **Agent / VLA** | 长期演进 |
+| **Milestone 6** | **L2 AI Agent 实战手册 `ai-agent`** | 新建独立仓库 `MaverickTang/ai-agent`（`https://mavericreate.top/ai-agent/`）：10 章交互式实战手册（基于《深入理解 AI Agent》），以原理对照表、流程图案例与「踩坑→技巧→原理」贯穿 Harness、上下文工程、记忆检索、MCP、Coding Agent、评估、后训练、持续进化与多 Agent 协作 | ✅ 已上线 |
+| **Milestone 7+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮其余 L2 演进分支：**长上下文与架构演进** → **强化学习与 GRPO 篇** | 长期演进 |
 
 ---
 

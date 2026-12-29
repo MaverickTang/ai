@@ -249,6 +249,7 @@ export default function App() {
           <a href={SITE_META.llmUrl} target="_blank" rel="noreferrer">LLM Explainer</a>
           <a href={SITE_META.vlmUrl} target="_blank" rel="noreferrer">VLM Explainer</a>
           <a href={SITE_META.aiInfraUrl} target="_blank" rel="noreferrer">AI Infra</a>
+          <a href={SITE_META.aiAgentUrl} target="_blank" rel="noreferrer">AI Agent</a>
           <a href={SITE_META.heterospecUrl} target="_blank" rel="noreferrer">HeteroSpec</a>
           <a href={SITE_META.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
         </div>
