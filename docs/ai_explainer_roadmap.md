@@ -25,19 +25,19 @@ GitHub Pages 绑定自定义域名 `mavericreate.top` 后，账号下任意启�
 flowchart TD
     Home["https://mavericreate.top/\n个人主页（保持独立，仅可选增加入口）"]
 
-    subgraph Layer1["第一层 · 通用 AI 科普体系"]
-        Hub["/ai/\nMaverickTang/ai\nAI 学科交互知识星图（总门户）"]
-        LLM["/llm-explainer/\nMaverickTang/llm-explainer\n✅ 6 章通用 LLM 底座（已完成）"]
+    subgraph Layer1["第一层 · 现代 AI 核心科普体系（6 站 49 章主体完工）"]
+        Hub["/ai/\nMaverickTang/ai\n现代 AI 交互知识星图（总门户）"]
+        LLM["/llm-explainer/\nMaverickTang/llm-explainer\n✅ 7 章通用 LLM 底座（已完成）"]
         VLM["/vlm-explainer/\n✅ 6 章多模态与视觉（已上线）"]
-        RL["/rl-explainer/\n强化学习与推理篇（计划中）"]
+        RL["RL 与 GRPO 推理\n↗ 延伸路标（不单开站）"]
         Sys["/ai-infra/\n✅ 12 章 AI Infra 交互指南（已上线）"]
         Agent["/ai-agent/\n✅ 10 章 AI Agent 实战手册（已上线）"]
-        Found["/dl-foundations/\nL0 机器学习与深度学习地基（按需补齐）"]
+        Found["/dl-foundations/\n✅ 8 章 L0 深度学习地基（已上线）"]
     end
 
-    subgraph Layer2["第二层 · 个人科研论文解读站（独立仓库）"]
-        HS["/heterospec/\nMaverickTang/heterospec\n🔜 HeteroSpec 论文交互解读（下一站优先）"]
-        FuturePaper["/paper-next/\n未来新论文专题站"]
+    subgraph Layer2["第二层 · 个人 AI / 推理系统论文站（独立仓库）"]
+        HS["/heterospec--explainer/\nMaverickTang/heterospec--explainer\n✅ HeteroSpec 论文交互解读（已上线）"]
+        FuturePaper["/paper-next/\n仅预留给 AI / 推理系统论文"]
     end
 
     Home --> Hub
@@ -79,10 +79,10 @@ flowchart LR
 | **L1 核心主干** | `llm-explainer` | ① 神经元与矩阵乘法 → ② 分词与 RoPE → ③ Self-Attention 与因果掩码 → ④ RMSNorm/残差/FFN/LM Head → ⑤ Prefill/Decode、KV Cache 与 EOS 停机 → ⑥ 预训练/SFT/RLHF/RAG/CoT | 全系列共用底座与设计范本 | ✅ 已完成 |
 | **L2 多模态与视觉** | `vlm-explainer` | CNN 感受野 → ViT（图像切 Patch = Token，去掉因果掩码）→ CLIP/SigLIP 图文对齐 → VLM（ViT + Projector + LLM）→ Diffusion 与 DiT 去噪 → Unified Any-to-Any 自回归统一 | 直接复用第 2 章向量空间、第 3/4 章 Transformer Block | ✅ 已上线 |
 | **L2 AI Infra 专题** | `ai-infra` | 12 章量化分析与系统设计：Roofline、KV 膨胀、能耗墙、算子融合、超节点与网络、分布式推训、沙箱调度与端边云协同 | 紧接第 5 章 KV Cache 与第 7 章带宽瓶颈 | ✅ 已上线 |
-| **L2 架构演进** | 长上下文与稀疏化 | MoE 混合专家（稀疏 FFN Router）、RoPE 外推与 Ring Attention、Linear Attention / Mamba（SSM） | 紧接第 3、4 章 Attention 与 FFN | 规划池 |
-| **L2 强化学习与决策** | `rl-explainer` | MDP、价值函数 / Q-Learning、Policy Gradient → PPO / DPO / GRPO（打通 AlphaGo、机器人与 DeepSeek-R1 长思维链涌现） | 紧接第 6 章 RLHF 与 CoT | 规划池 |
+| **L2 架构演进** | 长上下文与稀疏化 | MoE 混合专家（稀疏 FFN Router）、RoPE 外推与 Ring Attention、Linear Attention / Mamba（SSM） | 紧接第 2–4 章；核心访存与稀疏直觉已在 `ai-infra` 第 2/6/9/10 章拆解，站外提供一手论文路标 | ↗ 延伸路标（不单开站） |
+| **L2 强化学习与决策** | `rl-explainer` | MDP、价值函数 / Q-Learning、Policy Gradient → PPO / DPO / GRPO（打通 AlphaGo、机器人与 DeepSeek-R1 长思维链涌现） | 紧接第 6 章 RLHF 与 CoT；后训练选型、RLVP 与 GRPO 算力账已在 `ai-agent` 第 8 章及 `ai-infra` 第 3/10 章覆盖 | ↗ 延伸路标（不单开站） |
 | **L2 Agent 与具身** | `ai-agent` | 10 章交互式实战手册：Harness、上下文工程、混合检索与文件系统记忆、MCP、Coding Agent、交互扩展、评估、后训练、持续进化与多 Agent 协作 | 紧接第 6 章 RAG 与工具调用，呼应多模态视觉、AI Infra 与 RL | ✅ 已上线 |
-| **L3 论文解读** | `heterospec` 等 | 从标准投机解码过渡到 HeteroSpec 论文的动机、异构设计、关键算子/公式与消融实验对比 | 挂载于个人主页与 L2 推理系统之下 | 🔜 下一站 |
+| **L3 论文解读** | `heterospec` 等 | 仅面向现代大模型、多模态与 AI 推理系统论文（IC、类脑与 BCI 方向另建独立站点，不混入本星图） | 挂载于个人主页与 L2 推理系统之下 | ✅ `HeteroSpec` 已上线 |
 
 ---
 
@@ -160,7 +160,7 @@ git push -u origin main
 | **Milestone 4** | **L2 多模态与视觉站 `vlm-explainer`** | 新建独立仓库 `MaverickTang/vlm-explainer`（`https://mavericreate.top/vlm-explainer/`）：6 章交互图解与真实 PyTorch 迷你权重推理 + KaTeX 逐步公式链，覆盖 ViT、CLIP/SigLIP、VLM、Latent Diffusion、DiT/Flow 与 Any-to-Any/VLA | ✅ 已上线 |
 | **Milestone 5** | **L2 AI Infra 专题站 `ai-infra`** | 新建独立仓库 `MaverickTang/ai-infra`（`https://mavericreate.top/ai-infra/`）：12 章交互实验与离线 KaTeX 逐步公式链（281 条公式审计全过），覆盖 Roofline、芯片能耗、算子、超节点、网络、分布式推训、沙箱调度与端边云协同 | ✅ 已上线 |
 | **Milestone 6** | **L2 AI Agent 实战手册 `ai-agent`** | 新建独立仓库 `MaverickTang/ai-agent`（`https://mavericreate.top/ai-agent/`）：10 章交互式实战手册（基于《深入理解 AI Agent》），以原理对照表、流程图案例与「踩坑→技巧→原理」贯穿 Harness、上下文工程、记忆检索、MCP、Coding Agent、评估、后训练、持续进化与多 Agent 协作 | ✅ 已上线 |
-| **Milestone 7+** | 长期慢更新，保持 GitHub 持续活跃 | 按自身学习与科研节奏逐个点亮其余 L2 演进分支：**长上下文与架构演进** → **强化学习与 GRPO 篇** | 长期演进 |
+| **Milestone 7 · 阶段收官** | **现代 AI 核心星图 6 站完工，边界分支转为延伸路标** | L0 地基 → L1 LLM 底座 → L2 视觉 / AI Infra / Agent → L3 HeteroSpec 共 6 站 49 章全部上线；门户收窄口径并加入 4 阶段 AI 范式演进坐标条，长上下文架构与强化学习推理改为「延伸路标」（附站内衔接与站外一手论文），IC / 类脑 / BCI 专题明确另建独立站点 | ✅ 主体完工 |
 
 ---
 

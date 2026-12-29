@@ -201,7 +201,7 @@ export function computeProgressSummary(completedMap) {
 
   return {
     liveSiteCount: liveModules.length,
-    totalPlannedCount: MODULES.filter((m) => m.status !== 'slot').length,
+    totalPlannedCount: liveModules.length,
     doneChapters,
     totalChapters,
     pct: totalChapters > 0 ? Math.round((doneChapters / totalChapters) * 100) : 0,

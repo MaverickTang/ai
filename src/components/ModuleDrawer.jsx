@@ -26,6 +26,30 @@ export default function ModuleDrawer({
   const doneSet = completedMap[mod.id] || new Set();
   const prog = progressSummary.byModule[mod.id];
 
+  const isSignpost = mod.status === 'signpost';
+  const isSlot = mod.status === 'slot';
+  const bridgeTargetId = isSlot
+    ? 'heterospec'
+    : mod.id === 'arch-evolution'
+      ? 'ai-infra'
+      : mod.id === 'rl-explainer'
+        ? 'ai-agent'
+        : 'llm-explainer';
+  const bridgeTargetMod = MODULE_MAP[bridgeTargetId];
+
+  const subpathText = mod.url
+    ? mod.url
+    : isSignpost
+      ? '不计划单开交互站 · 为主攻 LLM 读者保留方向路标'
+      : '仅预留给 AI / 推理系统论文：https://mavericreate.top/<paper-slug>/';
+
+  const outlineHeading =
+    mod.status === 'live'
+      ? '实装章节（同域同步）'
+      : isSignpost
+        ? '建议延伸方向'
+        : '预留定位';
+
   return (
     <div
       className="drawer-backdrop"
@@ -40,9 +64,9 @@ export default function ModuleDrawer({
             <span className={`status-badge ${mod.status}`}>
               {mod.status === 'live'
                 ? '● 已上线'
-                : mod.status === 'slot'
-                  ? '◌ 预留槽位'
-                  : '○ 规划池'}
+                : isSignpost
+                  ? '↗ 延伸路标'
+                  : '◌ 预留槽位'}
             </span>
             <span className="status-badge toned">{mod.layerCode}</span>
           </div>
@@ -55,9 +79,7 @@ export default function ModuleDrawer({
         <div className="drawer-body">
           <div>
             <h2 className="inspector-title">{mod.title}</h2>
-            <div className="inspector-subpath">
-              {mod.url ? mod.url : `规划路径：https://mavericreate.top${mod.subpath}`}
-            </div>
+            <div className="inspector-subpath">{subpathText}</div>
           </div>
 
           <div className="inspector-actions">
@@ -89,18 +111,22 @@ export default function ModuleDrawer({
                 <button
                   type="button"
                   className="ctrl-btn primary"
-                  onClick={() => onSelectModule('llm-explainer')}
+                  onClick={() => onSelectModule(bridgeTargetId)}
                 >
-                  <span>先看已上线前置：LLM 底座</span>
+                  <span>
+                    {isSlot
+                      ? `先看已上线论文站：${bridgeTargetMod.shortTitle.replace(/（.*）/, '')}`
+                      : `先看已上线衔接：${bridgeTargetMod.shortTitle}`}
+                  </span>
                   <ArrowRight size={13} />
                 </button>
                 <a
-                  href={MODULE_MAP['llm-explainer'].url}
+                  href={bridgeTargetMod.url}
                   target="_blank"
                   rel="noreferrer"
                   className="ctrl-btn"
                 >
-                  <span>打开 llm-explainer</span>
+                  <span>打开 {bridgeTargetMod.subtitle}</span>
                   <ExternalLink size={13} />
                 </a>
               </>
@@ -109,14 +135,54 @@ export default function ModuleDrawer({
 
           <p className="inspector-summary">{mod.summary}</p>
 
+          {mod.authorNote && (
+            <div className="inspector-note">
+              <strong>定位说明：</strong>
+              {mod.authorNote}
+            </div>
+          )}
+
           <div className="inspector-bridge">
             <strong>衔接点：</strong>
             {mod.bridgePoint}
           </div>
 
+          {mod.coveredInSite && mod.coveredInSite.length > 0 && (
+            <div>
+              <div className="inspector-ch-head" style={{ marginBottom: 8 }}>
+                <span>本站已覆盖的衔接点</span>
+                <span>{mod.coveredInSite.length} 处</span>
+              </div>
+              <div className="covered-list">
+                {mod.coveredInSite.map((item) => {
+                  const targetMod = MODULE_MAP[item.moduleId];
+                  const href = targetMod?.url ? `${targetMod.url}${item.anchor || ''}` : null;
+                  return (
+                    <div key={`${item.moduleId}-${item.anchor}`} className="covered-row">
+                      <div className="ch-row-text">
+                        <span className="ch-row-title">{item.label}</span>
+                        {item.desc && <span className="ch-row-desc">{item.desc}</span>}
+                      </div>
+                      {href && (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="ch-jump-link"
+                        >
+                          直达 ↗
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div>
             <div className="inspector-ch-head" style={{ marginBottom: 8 }}>
-              <span>{mod.status === 'live' ? '实装章节（同域同步）' : '规划大纲'}</span>
+              <span>{outlineHeading}</span>
               <span>
                 {mod.status === 'live' && prog
                   ? `${prog.done} / ${prog.total} 已掌握`
@@ -179,6 +245,32 @@ export default function ModuleDrawer({
               })}
             </div>
           </div>
+
+          {mod.furtherReading && mod.furtherReading.length > 0 && (
+            <div>
+              <div className="inspector-ch-head" style={{ marginBottom: 8 }}>
+                <span>推荐站外一手资料</span>
+                <span>{mod.furtherReading.length} 篇</span>
+              </div>
+              <div className="reading-list">
+                {mod.furtherReading.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="reading-row"
+                  >
+                    <div className="ch-row-text">
+                      <span className="reading-title">{item.title}</span>
+                      <span className="ch-row-desc">{item.note}</span>
+                    </div>
+                    <ExternalLink size={12} className="reading-icon" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div>
             <div className="inspector-ch-head" style={{ marginBottom: 8 }}>

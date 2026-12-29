@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { SITE_META } from './data/portalData.js';
+import { AI_ERAS, SITE_META } from './data/portalData.js';
 import {
   computeProgressSummary,
   readCompletedMap,
@@ -184,17 +184,37 @@ export default function App() {
         </aside>
 
         <main className="content-col">
-          {/* Compact 2-Line Header */}
+          {/* Compact Header + Era Strip */}
           <div className="hero-compact">
             <div className="eyebrow">
               <span className="eyebrow-dot" />
-              <span>MAVERICREATE · AI INTERACTIVE ATLAS</span>
+              <span>MAVERICREATE · MODERN AI INTERACTIVE ATLAS</span>
             </div>
-            <h1 className="hero-compact-title">把整个人工智能学科，收拢进一张能点开看懂的星图</h1>
+            <h1 className="hero-compact-title">现代 AI（深度学习与大模型）交互知识星图</h1>
+            <p className="hero-compact-scope">
+              聚焦深度学习、Transformer 大模型、AI Infra 与 Agent 主线（6 站 49 章现已完工）；早期符号主义与经典统计学习暂未展开。
+            </p>
+            <div className="era-strip" aria-label="AI 范式演进坐标">
+              <span className="era-strip-tag mono">SCOPE</span>
+              <div className="era-strip-items">
+                {AI_ERAS.map((era, idx) => (
+                  <span key={era.id} className="era-strip-group">
+                    <span className={`era-item ${era.covered ? 'covered' : 'outside'}`} title={era.note}>
+                      <span className="era-year mono">{era.year}</span>
+                      <span className="era-label">{era.label}</span>
+                      {era.covered && <span className="era-dot" aria-hidden="true" />}
+                    </span>
+                    {idx < AI_ERAS.length - 1 && (
+                      <span className="era-arrow" aria-hidden="true">→</span>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* 01 / Interactive Knowledge Star Map */}
-          <section id="knowledge-graph" className="atlas-section" aria-label="AI 学科 4 层交互知识星图">
+          <section id="knowledge-graph" className="atlas-section" aria-label="现代 AI 4 层交互知识星图">
             <KnowledgeGraph
               selectedId={selectedModuleId}
               onSelect={setSelectedModuleId}

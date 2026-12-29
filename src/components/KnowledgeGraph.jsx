@@ -96,8 +96,8 @@ export default function KnowledgeGraph({
 
   const statusLabel = (mod) => {
     if (mod.status === 'live') return '已上线';
-    if (mod.status === 'slot') return '论文预留';
-    return '规划池';
+    if (mod.status === 'signpost') return '延伸路标';
+    return '论文预留';
   };
 
   return (
@@ -130,7 +130,7 @@ export default function KnowledgeGraph({
         </div>
       </div>
 
-      <div className="graph-scroll-hint">← 左右滑动查看完整 4 层 AI 知识星图 →</div>
+      <div className="graph-scroll-hint">← 左右滑动查看完整 4 层现代 AI 知识星图 →</div>
 
       {/* Compact Full-Width SVG Atlas */}
       <div className="graph-stage-wrap">
@@ -138,7 +138,7 @@ export default function KnowledgeGraph({
           className="graph-svg"
           viewBox="0 0 1000 544"
           role="img"
-          aria-label="AI 学科 4 层交互知识星图"
+          aria-label="现代 AI 4 层交互知识星图"
           style={{ '--flow-dur': flowDuration }}
         >
           <defs>
@@ -188,7 +188,7 @@ export default function KnowledgeGraph({
             fontFamily="var(--font-mono)"
             letterSpacing="0.12em"
           >
-            LAYER 1 · 通用 AI 科普体系
+            LAYER 1 · 现代 AI 核心科普体系
           </text>
 
           <rect x="770" y="8" width="214" height="22" fill="rgba(212,115,94,0.07)" stroke="rgba(212,115,94,0.3)" />
@@ -259,7 +259,7 @@ export default function KnowledgeGraph({
               strokeWidth = active ? 2 : 1.4;
             } else if (active) {
               stroke =
-                edge.from === 'llm-explainer' && toMod.status === 'planned' ? '#7ab3f8' : '#d4735e';
+                edge.from === 'llm-explainer' && toMod.status === 'signpost' ? '#7ab3f8' : '#d4735e';
               markerEnd = stroke === '#7ab3f8' ? `url(#${markerLive})` : `url(#${markerAccent})`;
               strokeWidth = 1.9;
             }
@@ -405,9 +405,9 @@ export default function KnowledgeGraph({
                 >
                   {mod.status === 'live' && modProg
                     ? `${modProg.done}/${modProg.total} 章`
-                    : mod.status === 'slot'
-                      ? 'SLOT'
-                      : '规划'}
+                    : mod.status === 'signpost'
+                      ? '路标'
+                      : 'SLOT'}
                 </text>
 
                 <text
@@ -439,10 +439,10 @@ export default function KnowledgeGraph({
       <div className="graph-legend-bar">
         <div className="graph-legend-items">
           <span className="legend-item">
-            <span className="legend-swatch live" /> 已上线（可直达 &amp; 同步进度）
+            <span className="legend-swatch live" /> 已上线（6 站 49 章 · 同步进度）
           </span>
           <span className="legend-item">
-            <span className="legend-swatch planned" /> 规划池 / 预留槽位
+            <span className="legend-swatch planned" /> 延伸路标 / 论文预留（不单开站）
           </span>
           <span className="legend-item">
             <span className="legend-swatch direct" /> 现已打通直连路线
